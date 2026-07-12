@@ -64,6 +64,36 @@ retry with cookies from a logged-in browser session:
 
 `--cookies` and `--cookies-from-browser` are mutually exclusive.
 
+## Desktop app (paste a link, click Download)
+
+`gui_app.py` is a small Tkinter GUI wrapping the same download logic —
+paste a link, optionally pick a browser to read cookies from, choose a
+save folder, and click Download.
+
+### Run it
+
+```bash
+python3 gui_app.py
+```
+
+On macOS, if you get a "No module named '_tkinter'" error, install Tk
+support:
+
+```bash
+brew install python-tk
+```
+
+### Turn it into a double-clickable macOS app
+
+1. Open **Automator** → **New Document** → **Application**.
+2. Add a **Run Shell Script** action, set "Pass input" to **as arguments**,
+   and enter (adjust the path if you saved the script elsewhere):
+   ```bash
+   /usr/bin/python3 "$HOME/yt-downloader/gui_app.py"
+   ```
+3. Save it (e.g. as "YouTube Downloader") to Applications. Double-click it
+   like any other app from then on.
+
 ## How it works
 
 The script calls `yt-dlp` with a format selector that picks the best
