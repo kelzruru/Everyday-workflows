@@ -64,24 +64,23 @@ retry with cookies from a logged-in browser session:
 
 `--cookies` and `--cookies-from-browser` are mutually exclusive.
 
-## Desktop app (paste a link, click Download)
+## Local app (paste a link, click Download)
 
-`gui_app.py` is a small Tkinter GUI wrapping the same download logic —
-paste a link, optionally pick a browser to read cookies from, choose a
-save folder, and click Download.
+`web_app.py` runs a small local web server and opens it in your default
+browser — paste a link, optionally pick a browser to read cookies from,
+choose a save folder, and click Download. It uses only the Python
+standard library (no Tk/Tkinter), so it avoids the GUI-toolkit
+compatibility issues some systems (notably certain macOS + Homebrew
+`tcl-tk` combinations) run into.
 
 ### Run it
 
 ```bash
-python3 gui_app.py
+python3 web_app.py
 ```
 
-On macOS, if you get a "No module named '_tkinter'" error, install Tk
-support:
-
-```bash
-brew install python-tk
-```
+This opens `http://127.0.0.1:<port>/` in your browser. Leave the
+terminal window open while it's running; press Ctrl+C to stop it.
 
 ### Turn it into a double-clickable macOS app
 
@@ -89,10 +88,11 @@ brew install python-tk
 2. Add a **Run Shell Script** action, set "Pass input" to **as arguments**,
    and enter (adjust the path if you saved the script elsewhere):
    ```bash
-   /usr/bin/python3 "$HOME/yt-downloader/gui_app.py"
+   /usr/bin/python3 "$HOME/yt-downloader/web_app.py"
    ```
 3. Save it (e.g. as "YouTube Downloader") to Applications. Double-click it
-   like any other app from then on.
+   like any other app from then on — it'll open the downloader in your
+   browser.
 
 ## How it works
 
