@@ -21,11 +21,18 @@ for that video).
 ## Usage
 
 ```bash
-./download-1080p.sh <youtube-url> [output-directory]
+./download-1080p.sh [options] <youtube-url> [output-directory]
 ```
 
 - `<youtube-url>` — required. A `youtube.com` or `youtu.be` link.
 - `[output-directory]` — optional. Defaults to the current directory.
+
+Options:
+
+- `-c, --cookies FILE` — use a `cookies.txt` file for authentication.
+- `-b, --cookies-from-browser SPEC` — read cookies from an installed
+  browser (e.g. `chrome`, `firefox:profile-name`).
+- `-h, --help` — show usage.
 
 ### Examples
 
@@ -38,6 +45,24 @@ for that video).
 ```
 
 The video is saved as an `.mp4` named after the video title.
+
+## Cookies (fallback for blocked downloads)
+
+YouTube occasionally rate-limits or blocks downloads from a given IP with
+an `HTTP 403` error or a bot-check page — this is common on cloud/CI
+machines and can also happen on regular connections. If that happens,
+retry with cookies from a logged-in browser session:
+
+```bash
+# Read cookies directly from an installed, logged-in browser
+./download-1080p.sh --cookies-from-browser chrome "https://youtu.be/dQw4w9WgXcQ"
+
+# Or use an exported cookies.txt file (Netscape format), e.g. via the
+# "Get cookies.txt LOCALLY" browser extension
+./download-1080p.sh --cookies ~/cookies.txt "https://youtu.be/dQw4w9WgXcQ"
+```
+
+`--cookies` and `--cookies-from-browser` are mutually exclusive.
 
 ## How it works
 
