@@ -123,7 +123,7 @@ if [[ ${#COOKIE_ARGS[@]} -gt 0 ]]; then
 fi
 
 yt-dlp \
-  "${COOKIE_ARGS[@]}" \
+  "${COOKIE_ARGS[@]+"${COOKIE_ARGS[@]}"}" \
   --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" \
   --merge-output-format mp4 \
   --output "${OUTPUT_DIR}/%(title)s.%(ext)s" \
