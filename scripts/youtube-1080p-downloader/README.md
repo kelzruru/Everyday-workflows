@@ -64,6 +64,36 @@ retry with cookies from a logged-in browser session:
 
 `--cookies` and `--cookies-from-browser` are mutually exclusive.
 
+## Local app (paste a link, click Download)
+
+`web_app.py` runs a small local web server and opens it in your default
+browser — paste a link, optionally pick a browser to read cookies from,
+choose a save folder, and click Download. It uses only the Python
+standard library (no Tk/Tkinter), so it avoids the GUI-toolkit
+compatibility issues some systems (notably certain macOS + Homebrew
+`tcl-tk` combinations) run into.
+
+### Run it
+
+```bash
+python3 web_app.py
+```
+
+This opens `http://127.0.0.1:<port>/` in your browser. Leave the
+terminal window open while it's running; press Ctrl+C to stop it.
+
+### Turn it into a double-clickable macOS app
+
+1. Open **Automator** → **New Document** → **Application**.
+2. Add a **Run Shell Script** action, set "Pass input" to **as arguments**,
+   and enter (adjust the path if you saved the script elsewhere):
+   ```bash
+   /usr/bin/python3 "$HOME/yt-downloader/web_app.py"
+   ```
+3. Save it (e.g. as "YouTube Downloader") to Applications. Double-click it
+   like any other app from then on — it'll open the downloader in your
+   browser.
+
 ## How it works
 
 The script calls `yt-dlp` with a format selector that picks the best
